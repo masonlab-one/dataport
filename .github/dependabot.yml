@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    # One pull request a week for every NuGet update, so related bumps (xunit.v3 and its runner) land together.
+    groups:
+      nuget:
+        patterns: ["*"]
+    ignore:
+      # A major bump of a runtime dependency would force it on every consumer: raise those by hand.
+      - dependency-name: "CsvHelper"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "ClosedXML"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

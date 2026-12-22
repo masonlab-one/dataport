@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MasonLab.DataPort/MasonLab.DataPort.csproj" />
+    <Project Path="src/MasonLab.DataPort.Csv/MasonLab.DataPort.Csv.csproj" />
+    <Project Path="src/MasonLab.DataPort.Excel/MasonLab.DataPort.Excel.csproj" />
+    <Project Path="src/MasonLab.DataPort.Excel.Templates/MasonLab.DataPort.Excel.Templates.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MasonLab.DataPort.Tests/MasonLab.DataPort.Tests.csproj" />
+  </Folder>
+</Solution>

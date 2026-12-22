@@ -1,0 +1,6 @@
+MasonLab DataPort
+Copyright (c) 2026 MasonLab
+
+This product depends on, but does not include:
+- CsvHelper (https://github.com/JoshClose/CsvHelper), licensed under MS-PL or Apache-2.0.
+- ClosedXML (https://github.com/ClosedXML/ClosedXML), licensed under MIT.

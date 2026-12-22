@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.DataPort</PackageId>
+    <Description>The format-free core of MasonLab DataPort: one model for importing and exporting tables as files. An export document with typed columns and totals, an import table with row numbers and text cells, row errors, required-cell, type and choice checks, size and row limits, import templates, and the reader, writer and template-writer contracts that the CSV and Excel packages implement. No dependencies.</Description>
+    <PackageTags>import;export;csv;excel;xlsx;spreadsheet;tabular;data-import;data-export;template</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.DataPort.Tests" />
+  </ItemGroup>
+</Project>

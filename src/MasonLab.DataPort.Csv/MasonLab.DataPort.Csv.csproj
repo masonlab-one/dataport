@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.DataPort.Csv</PackageId>
+    <Description>CSV for MasonLab DataPort: read uploads into text rows with their line numbers (separator detected, blank lines skipped, row and size limits), write exports as UTF-8 with a BOM so Excel opens them correctly, escape cells that a spreadsheet would run as formulas (CSV injection, CWE-1236) while negative numbers stay numbers, and write CSV import templates. Built on CsvHelper.</Description>
+    <PackageTags>csv;import;export;csv-injection;formula-injection;template;tabular;data-import;data-export</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CsvHelper" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MasonLab.DataPort/MasonLab.DataPort.csproj" />
+  </ItemGroup>
+</Project>
