@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.DataPort.Excel.Templates</PackageId>
+    <Description>Excel import templates for MasonLab DataPort: the workbook users download, fill in and upload. Highlighted required headers with notes, dropdowns for allowed values (long lists kept on a hidden sheet), number, date and yes/no checks as they type, text columns that keep leading zeros, calculated columns filled with formulas, an example row and an Instructions sheet that lists every column. Built on ClosedXML.</Description>
+    <PackageTags>excel;xlsx;import-template;template;dropdown;data-validation;formulas;closedxml;data-import</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MasonLab.DataPort.Excel/MasonLab.DataPort.Excel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.DataPort.Tests" />
+  </ItemGroup>
+</Project>

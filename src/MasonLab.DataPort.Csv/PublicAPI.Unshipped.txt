@@ -1,0 +1,13 @@
+#nullable enable
+MasonLab.DataPort.Csv.CsvTableReader
+MasonLab.DataPort.Csv.CsvTableReader.CsvTableReader() -> void
+MasonLab.DataPort.Csv.CsvTableReader.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.Csv.CsvTableReader.Read(System.ReadOnlyMemory<byte> content, MasonLab.DataPort.ImportLimits! limits) -> MasonLab.DataPort.ImportReadResult!
+MasonLab.DataPort.Csv.CsvTableWriter
+MasonLab.DataPort.Csv.CsvTableWriter.CsvTableWriter() -> void
+MasonLab.DataPort.Csv.CsvTableWriter.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.Csv.CsvTableWriter.Write(MasonLab.DataPort.ExportDocument! document, System.IO.Stream! destination) -> void
+MasonLab.DataPort.Csv.CsvTemplateWriter
+MasonLab.DataPort.Csv.CsvTemplateWriter.CsvTemplateWriter() -> void
+MasonLab.DataPort.Csv.CsvTemplateWriter.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.Csv.CsvTemplateWriter.Write(MasonLab.DataPort.ImportTemplate! importTemplate, System.IO.Stream! destination) -> void

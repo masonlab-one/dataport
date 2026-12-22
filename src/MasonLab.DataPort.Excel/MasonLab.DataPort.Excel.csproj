@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.DataPort.Excel</PackageId>
+    <Description>Excel (.xlsx) for MasonLab DataPort: read uploads into text rows with their row numbers, refusing decompression bombs before the workbook is opened and keeping formulas as their text (never evaluated); write exports with typed number, money, date and yes/no cells, a frozen header, filters, column widths and live SUBTOTAL totals, storing formula-like text as text (CWE-1236). Built on ClosedXML.</Description>
+    <PackageTags>excel;xlsx;import;export;spreadsheet;zip-bomb;formula-injection;closedxml;tabular;data-import;data-export</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MasonLab.DataPort/MasonLab.DataPort.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.DataPort.Tests" />
+  </ItemGroup>
+</Project>
