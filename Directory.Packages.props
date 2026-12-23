@@ -6,7 +6,7 @@
     <!-- The format packages' runtime dependencies. -->
     <PackageVersion Include="CsvHelper" Version="34.1.0" />
     <PackageVersion Include="ClosedXML" Version="0.105.1" />
-    <PackageVersion Include="RecursiveAI.OnePdf.Layout" Version="1.28.0" />
+    <PackageVersion Include="RecursiveAI.OnePdf.Layout" Version="1.28.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
     <!-- Build only. -->
     <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
