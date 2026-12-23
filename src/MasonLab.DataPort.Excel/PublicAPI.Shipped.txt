@@ -1,1 +1,20 @@
 #nullable enable
+MasonLab.DataPort.Excel.SheetNames
+MasonLab.DataPort.Excel.XlsxCells
+MasonLab.DataPort.Excel.XlsxTableReader
+MasonLab.DataPort.Excel.XlsxTableReader.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.Excel.XlsxTableReader.Read(System.ReadOnlyMemory<byte> content, MasonLab.DataPort.ImportLimits! limits) -> MasonLab.DataPort.ImportReadResult!
+MasonLab.DataPort.Excel.XlsxTableReader.XlsxTableReader() -> void
+MasonLab.DataPort.Excel.XlsxTableWriter
+MasonLab.DataPort.Excel.XlsxTableWriter.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.Excel.XlsxTableWriter.Write(MasonLab.DataPort.ExportDocument! document, System.IO.Stream! destination) -> void
+MasonLab.DataPort.Excel.XlsxTableWriter.XlsxTableWriter() -> void
+const MasonLab.DataPort.Excel.SheetNames.MaxLength = 31 -> int
+const MasonLab.DataPort.Excel.XlsxCells.DateFormat = "yyyy-mm-dd" -> string!
+const MasonLab.DataPort.Excel.XlsxCells.DateTimeFormat = "yyyy-mm-dd hh:mm:ss" -> string!
+const MasonLab.DataPort.Excel.XlsxCells.DecimalFormat = "#,##0.00" -> string!
+const MasonLab.DataPort.Excel.XlsxCells.WholeNumberFormat = "#,##0" -> string!
+static MasonLab.DataPort.Excel.SheetNames.From(string? title, string! fallback = "Sheet1") -> string!
+static MasonLab.DataPort.Excel.XlsxCells.MoneyFormat(string? currency) -> string!
+static MasonLab.DataPort.Excel.XlsxCells.Write(ClosedXML.Excel.IXLCell! cell, string? text, MasonLab.DataPort.ColumnType type, string? currency = null) -> void
+static MasonLab.DataPort.Excel.XlsxCells.WriteText(ClosedXML.Excel.IXLCell! cell, string? text) -> void

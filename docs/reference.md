@@ -30,8 +30,8 @@ Every public type, by package. All types live in the namespace of their package.
 
 | Type | Members |
 | --- | --- |
-| `DataFormat` | `Csv` (0), `Xlsx` (1). |
-| `DataFormats` | `CsvContentType` (`text/csv`), `XlsxContentType`, `Extension(format)`, `ContentType(format)`, `FromFileName(fileName)` (null for other extensions). |
+| `DataFormat` | `Csv` (0), `Xlsx` (1), `Pdf` (2, written only). |
+| `DataFormats` | `CsvContentType` (`text/csv`), `XlsxContentType`, `PdfContentType` (`application/pdf`), `Extension(format)`, `ContentType(format)`, `FromFileName(fileName)` (null for other extensions). |
 
 ### Import
 
@@ -93,6 +93,16 @@ Every public type, by package. All types live in the namespace of their package.
 | Type | Notes |
 | --- | --- |
 | `XlsxTemplateWriter` | Data sheet, hidden `Lists` sheet when needed, `Instructions` sheet. Throws `ArgumentException` for a formula naming an unknown column, `ArgumentOutOfRangeException` for negative `PreparedRows`. |
+
+## MasonLab.DataPort.Pdf
+
+| Type | Notes |
+| --- | --- |
+| `PdfTableWriter` | `ITableWriter` for `Pdf`. `new PdfTableWriter(options = null, logger = null)`; `Write(document, stream)` with the default heading, `Write(document, heading, stream)`, `Render(document, heading)` returns the bytes. Thread-safe. Logs one warning (event id 1) per report with layout notes, such as a missing glyph. |
+| `PdfReportOptions` | `MaxRows` (2,000; null for all), `Culture` (null: current culture), `Text`, `Publisher`, `Clock` (`TimeProvider.System`; null prints no default note), `Fonts` (null: bundled, then host fonts), `Colors` (`PdfReportColors.Default`). |
+| `PdfReportHeading` | `Publisher` (first line), `Note` (under the title); either may be null. |
+| `PdfReportColors` | `Text` (black), `Title` (#1976D2), `Note` (#616161), `Muted` (#757575, the no-rows line), `Rule` (#BDBDBD, under the heading and the column headers), `HeaderText` and `TotalsText` (null: `Text`), `HeaderBackground`, `StripeBackground` (every second row) and `TotalsBackground` (null: no fill), `RowRule` (#EEEEEE) and `TotalsRule` (#757575; null: no line). Colors are OnePdf `LayoutColor`s, such as `LayoutColor.FromHex("#0F766E")`. `Default` holds the defaults; change it with `with`. |
+| `PdfReportText` | `PageNumber` (`Page {page} of {total}`), `NoRows`, `Truncated` (`{0}` printed, `{1}` exported), `Generated` (`{0}` date and time). `English` is the default. |
 
 ---
 

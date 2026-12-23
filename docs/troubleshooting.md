@@ -54,11 +54,22 @@ same way the checks do. Format values with `CultureInfo.InvariantCulture` when y
 
 Not in this version: put the data on the first sheet, as the templates do.
 
+## Urdu or Arabic shows as empty boxes in the PDF
+
+The bundled fonts cover Latin text; other scripts use the host's fonts. Install a font for the script (on Debian or
+Ubuntu, `fonts-noto-core`; for Nastaliq, `fonts-noto-extra`) or set `ONEPDF_FONT_DIRS` to a folder of `.ttf` files.
+The writer logs a warning naming the first missing glyph.
+
+## The PDF stops at 2,000 rows
+
+That is `PdfReportOptions.MaxRows`, so a request stays quick; the report says how many rows it left out. Raise it, set
+it to null, or offer CSV or Excel for the full list.
+
 ## Can I add another format?
 
 You can replace any reader or writer with your own by implementing `ITableReader`, `ITableWriter` or
-`ITemplateWriter` for `Csv` or `Xlsx`. The entry points route by the `DataFormat` enum, so a new format needs a new
-value in a later release: open an issue.
+`ITemplateWriter` for `Csv`, `Xlsx` or (writers only) `Pdf`. The entry points route by the `DataFormat` enum, so a
+new format needs a new value in a later release: open an issue.
 
 ---
 

@@ -2,6 +2,7 @@ using System.Reflection;
 using MasonLab.DataPort.Csv;
 using MasonLab.DataPort.Excel;
 using MasonLab.DataPort.Excel.Templates;
+using MasonLab.DataPort.Pdf;
 
 namespace MasonLab.DataPort.Tests;
 
@@ -22,6 +23,12 @@ public sealed class LayeringTests
         Assert.All(
             References(typeof(XlsxTableReader).Assembly).Concat(References(typeof(XlsxTemplateWriter).Assembly)).Where(name => !IsRuntime(name)),
             name => Assert.Contains(name, new[] { "ClosedXML", "DocumentFormat.OpenXml", "DocumentFormat.OpenXml.Framework", "MasonLab.DataPort", "MasonLab.DataPort.Excel" }));
+
+    [Fact]
+    public void The_pdf_package_references_the_core_and_OnePdf() =>
+        Assert.All(
+            References(typeof(PdfTableWriter).Assembly).Where(name => !IsRuntime(name)),
+            name => Assert.Contains(name, new[] { "MasonLab.DataPort", "OnePdf", "OnePdf.Layout", "OneFont" }));
 
     [Fact]
     public void A_zip_that_is_not_a_workbook_is_unreadable()

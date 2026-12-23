@@ -8,7 +8,8 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/dataport#licence)
 [![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/dataport/)
 
-Let users **import** lists from CSV and Excel files, **export** them back, and **download a template** to fill in, with
+Let users **import** lists from CSV and Excel files, **export** them back (or print them as PDF), and **download a
+template** to fill in, with
 one model for every page of your app. Uploads are read safely (size, row and decompression-bomb limits, formulas never
 run), every row is checked before anything is written, and exports never hand a spreadsheet a formula to run.
 
@@ -18,6 +19,7 @@ run), every row is checked before anything is written, and exports never hand a 
 | **MasonLab.DataPort.Csv** | Read CSV uploads, write CSV exports and CSV templates | CsvHelper |
 | **MasonLab.DataPort.Excel** | Read `.xlsx` uploads, write typed `.xlsx` exports with totals | ClosedXML |
 | **MasonLab.DataPort.Excel.Templates** | Write `.xlsx` import templates with dropdowns, checks, formulas and an Instructions sheet | MasonLab.DataPort.Excel |
+| **MasonLab.DataPort.Pdf** | Print exports as A4 PDF reports with formatted cells, totals and page numbers | OnePdf (MIT OR Apache-2.0) |
 
 ## What you get
 
@@ -33,6 +35,10 @@ run), every row is checked before anything is written, and exports never hand a 
   a cell starting with `=`, `+`, `-` or `@` is escaped (CSV injection, CWE-1236) while `-12.50` stays a number. Excel
   exports have typed number, amount, date and yes/no cells, a frozen header with filters, sensible column widths and a
   live `SUBTOTAL` totals row that follows the filter.
+- **Printable reports.** The PDF writer prints the same document as an A4 report: a heading, typed cells in the
+  reader's culture, a totals row, a header row on every page and page numbers. Wide tables turn to landscape, and
+  Urdu, Arabic and CJK text fall back to the host's fonts. Long exports stop at 2,000 rows with a note pointing to
+  CSV or Excel.
 - **Templates people can fill in.** The Excel template highlights required columns, shows each column's note,
   offers dropdowns for allowed values, checks numbers and dates as they are typed, keeps leading zeros in text
   columns, fills calculated columns with formulas, adds an example row and lists every column on an Instructions sheet.
@@ -44,6 +50,7 @@ run), every row is checked before anything is written, and exports never hand a 
 dotnet add package MasonLab.DataPort.Csv
 dotnet add package MasonLab.DataPort.Excel
 dotnet add package MasonLab.DataPort.Excel.Templates   # if you offer Excel templates
+dotnet add package MasonLab.DataPort.Pdf               # if you print reports
 ```
 
 The format packages bring in `MasonLab.DataPort`. They target .NET 10 and .NET 11.
@@ -106,6 +113,16 @@ var document = new ExportDocument(
 
 var file = exporter.Export(document, DataFormat.Xlsx, "invoices-2026-12");
 return File(file.Content, file.ContentType, file.FileName);
+```
+
+Print the same document as a PDF report:
+
+```csharp
+using MasonLab.DataPort.Pdf;
+
+var printer = new PdfTableWriter(new PdfReportOptions { Publisher = "Acme Traders" });
+var exporter = new TableExporter([new CsvTableWriter(), new XlsxTableWriter(), printer]);
+var pdf = exporter.Export(document, DataFormat.Pdf, "invoices-2026-12");   // invoices-2026-12.pdf
 ```
 
 Offer a template:

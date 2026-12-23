@@ -9,11 +9,15 @@ public static class DataFormats
     /// <summary>The content type of an Excel workbook.</summary>
     public const string XlsxContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-    /// <summary>The extension of <paramref name="format"/>, with its dot: <c>.csv</c> or <c>.xlsx</c>.</summary>
+    /// <summary>The content type of a PDF report.</summary>
+    public const string PdfContentType = "application/pdf";
+
+    /// <summary>The extension of <paramref name="format"/>, with its dot: <c>.csv</c>, <c>.xlsx</c> or <c>.pdf</c>.</summary>
     public static string Extension(DataFormat format) => format switch
     {
         DataFormat.Csv => ".csv",
         DataFormat.Xlsx => ".xlsx",
+        DataFormat.Pdf => ".pdf",
         _ => throw new ArgumentOutOfRangeException(nameof(format), format, "Unknown format."),
     };
 
@@ -22,6 +26,7 @@ public static class DataFormats
     {
         DataFormat.Csv => CsvContentType,
         DataFormat.Xlsx => XlsxContentType,
+        DataFormat.Pdf => PdfContentType,
         _ => throw new ArgumentOutOfRangeException(nameof(format), format, "Unknown format."),
     };
 
@@ -35,6 +40,11 @@ public static class DataFormats
             return DataFormat.Csv;
         }
 
-        return string.Equals(extension, ".xlsx", StringComparison.OrdinalIgnoreCase) ? DataFormat.Xlsx : null;
+        if (string.Equals(extension, ".xlsx", StringComparison.OrdinalIgnoreCase))
+        {
+            return DataFormat.Xlsx;
+        }
+
+        return string.Equals(extension, ".pdf", StringComparison.OrdinalIgnoreCase) ? DataFormat.Pdf : null;
     }
 }
