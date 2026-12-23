@@ -41,3 +41,4 @@ sequenceDiagram
 - `main` is protected: no force-push, no deletion, pull request and the `dotnet` check required.
 - The `nuget` environment allows only `v*` tags and needs a maintainer's approval.
 - The nuget.org trusted publishing policy names this repository, `release.yml` and the `nuget` environment.
+- After a release is published, the `issues` workflow comments the version on every issue fixed in it and closes them.

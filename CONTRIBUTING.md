@@ -14,6 +14,8 @@ Thanks for helping. A few rules keep the packages small and dependable:
    and messages are part of the behaviour.
 6. **Docs and changelog in the same pull request.** Update the pages in `docs/` that describe the change, and add a
    line under `[Unreleased]` in `CHANGELOG.md`.
+7. **Link the issue.** Write `For #16` on its own line in the pull request, not `Fixes #16`: an issue closes when the
+   release with its fix is published, not at merge.
 
 No contributor licence agreement is needed: contributions are accepted under the project's MIT OR Apache-2.0 licence.
 
