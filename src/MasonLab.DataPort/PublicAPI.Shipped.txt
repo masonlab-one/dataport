@@ -1,1 +1,277 @@
 #nullable enable
+MasonLab.DataPort.CellParser
+MasonLab.DataPort.ColumnTotal
+MasonLab.DataPort.ColumnTotal.Average = 3 -> MasonLab.DataPort.ColumnTotal
+MasonLab.DataPort.ColumnTotal.Count = 2 -> MasonLab.DataPort.ColumnTotal
+MasonLab.DataPort.ColumnTotal.None = 0 -> MasonLab.DataPort.ColumnTotal
+MasonLab.DataPort.ColumnTotal.Sum = 1 -> MasonLab.DataPort.ColumnTotal
+MasonLab.DataPort.ColumnType
+MasonLab.DataPort.ColumnType.Boolean = 5 -> MasonLab.DataPort.ColumnType
+MasonLab.DataPort.ColumnType.Date = 3 -> MasonLab.DataPort.ColumnType
+MasonLab.DataPort.ColumnType.DateTime = 4 -> MasonLab.DataPort.ColumnType
+MasonLab.DataPort.ColumnType.Money = 2 -> MasonLab.DataPort.ColumnType
+MasonLab.DataPort.ColumnType.Number = 1 -> MasonLab.DataPort.ColumnType
+MasonLab.DataPort.ColumnType.Text = 0 -> MasonLab.DataPort.ColumnType
+MasonLab.DataPort.DataFormat
+MasonLab.DataPort.DataFormat.Csv = 0 -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.DataFormat.Xlsx = 1 -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.DataFormats
+MasonLab.DataPort.ExportColumn
+MasonLab.DataPort.ExportColumn.<Clone>$() -> MasonLab.DataPort.ExportColumn!
+MasonLab.DataPort.ExportColumn.Deconstruct(out string! Name) -> void
+MasonLab.DataPort.ExportColumn.Equals(MasonLab.DataPort.ExportColumn? other) -> bool
+MasonLab.DataPort.ExportColumn.ExportColumn(string! Name) -> void
+MasonLab.DataPort.ExportColumn.Name.get -> string!
+MasonLab.DataPort.ExportColumn.Name.init -> void
+MasonLab.DataPort.ExportColumn.Total.get -> MasonLab.DataPort.ColumnTotal
+MasonLab.DataPort.ExportColumn.Total.init -> void
+MasonLab.DataPort.ExportColumn.Type.get -> MasonLab.DataPort.ColumnType
+MasonLab.DataPort.ExportColumn.Type.init -> void
+MasonLab.DataPort.ExportDocument
+MasonLab.DataPort.ExportDocument.<Clone>$() -> MasonLab.DataPort.ExportDocument!
+MasonLab.DataPort.ExportDocument.Columns.get -> System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ExportColumn!>!
+MasonLab.DataPort.ExportDocument.Columns.init -> void
+MasonLab.DataPort.ExportDocument.Currency.get -> string?
+MasonLab.DataPort.ExportDocument.Currency.init -> void
+MasonLab.DataPort.ExportDocument.Deconstruct(out string! Title, out System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ExportColumn!>! Columns, out System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<string?>!>! Rows) -> void
+MasonLab.DataPort.ExportDocument.Equals(MasonLab.DataPort.ExportDocument? other) -> bool
+MasonLab.DataPort.ExportDocument.ExportDocument(string! Title, System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ExportColumn!>! Columns, System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<string?>!>! Rows) -> void
+MasonLab.DataPort.ExportDocument.HasTotals.get -> bool
+MasonLab.DataPort.ExportDocument.Rows.get -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<string?>!>!
+MasonLab.DataPort.ExportDocument.Rows.init -> void
+MasonLab.DataPort.ExportDocument.Title.get -> string!
+MasonLab.DataPort.ExportDocument.Title.init -> void
+MasonLab.DataPort.ExportDocument.TotalOf(int index) -> MasonLab.DataPort.ColumnTotal
+MasonLab.DataPort.ExportDocument.TotalValue(int index) -> decimal?
+MasonLab.DataPort.ExportDocument.TotalsLabel.get -> string!
+MasonLab.DataPort.ExportDocument.TotalsLabel.init -> void
+MasonLab.DataPort.ExportDocument.TotalsLabelColumn() -> int?
+MasonLab.DataPort.ExportDocument.TypeOf(int index) -> MasonLab.DataPort.ColumnType
+MasonLab.DataPort.ExportFile
+MasonLab.DataPort.ExportFile.<Clone>$() -> MasonLab.DataPort.ExportFile!
+MasonLab.DataPort.ExportFile.Content.get -> byte[]!
+MasonLab.DataPort.ExportFile.Content.init -> void
+MasonLab.DataPort.ExportFile.ContentType.get -> string!
+MasonLab.DataPort.ExportFile.ContentType.init -> void
+MasonLab.DataPort.ExportFile.Deconstruct(out byte[]! Content, out string! ContentType, out string! FileName) -> void
+MasonLab.DataPort.ExportFile.Equals(MasonLab.DataPort.ExportFile? other) -> bool
+MasonLab.DataPort.ExportFile.ExportFile(byte[]! Content, string! ContentType, string! FileName) -> void
+MasonLab.DataPort.ExportFile.FileName.get -> string!
+MasonLab.DataPort.ExportFile.FileName.init -> void
+MasonLab.DataPort.FormulaGuard
+MasonLab.DataPort.IImportRowValidator
+MasonLab.DataPort.IImportRowValidator.Validate(MasonLab.DataPort.ImportTable! table, MasonLab.DataPort.ImportRow! row) -> System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRowError!>!
+MasonLab.DataPort.ITableReader
+MasonLab.DataPort.ITableReader.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.ITableReader.Read(System.ReadOnlyMemory<byte> content, MasonLab.DataPort.ImportLimits! limits) -> MasonLab.DataPort.ImportReadResult!
+MasonLab.DataPort.ITableWriter
+MasonLab.DataPort.ITableWriter.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.ITableWriter.Write(MasonLab.DataPort.ExportDocument! document, System.IO.Stream! destination) -> void
+MasonLab.DataPort.ITemplateWriter
+MasonLab.DataPort.ITemplateWriter.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.ITemplateWriter.Write(MasonLab.DataPort.ImportTemplate! importTemplate, System.IO.Stream! destination) -> void
+MasonLab.DataPort.ImportCheck
+MasonLab.DataPort.ImportCheckResult
+MasonLab.DataPort.ImportCheckResult.<Clone>$() -> MasonLab.DataPort.ImportCheckResult!
+MasonLab.DataPort.ImportCheckResult.Deconstruct(out System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRow!>! ValidRows, out System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRowError!>! Errors, out int ErrorCount, out int InvalidRowCount) -> void
+MasonLab.DataPort.ImportCheckResult.Equals(MasonLab.DataPort.ImportCheckResult? other) -> bool
+MasonLab.DataPort.ImportCheckResult.ErrorCount.get -> int
+MasonLab.DataPort.ImportCheckResult.ErrorCount.init -> void
+MasonLab.DataPort.ImportCheckResult.Errors.get -> System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRowError!>!
+MasonLab.DataPort.ImportCheckResult.Errors.init -> void
+MasonLab.DataPort.ImportCheckResult.ImportCheckResult(System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRow!>! ValidRows, System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRowError!>! Errors, int ErrorCount, int InvalidRowCount) -> void
+MasonLab.DataPort.ImportCheckResult.InvalidRowCount.get -> int
+MasonLab.DataPort.ImportCheckResult.InvalidRowCount.init -> void
+MasonLab.DataPort.ImportCheckResult.Passed.get -> bool
+MasonLab.DataPort.ImportCheckResult.ValidRows.get -> System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRow!>!
+MasonLab.DataPort.ImportCheckResult.ValidRows.init -> void
+MasonLab.DataPort.ImportColumn
+MasonLab.DataPort.ImportColumn.<Clone>$() -> MasonLab.DataPort.ImportColumn!
+MasonLab.DataPort.ImportColumn.Choices.get -> System.Collections.Generic.IReadOnlyList<string!>!
+MasonLab.DataPort.ImportColumn.Choices.init -> void
+MasonLab.DataPort.ImportColumn.Deconstruct(out string! Name) -> void
+MasonLab.DataPort.ImportColumn.Equals(MasonLab.DataPort.ImportColumn? other) -> bool
+MasonLab.DataPort.ImportColumn.Example.get -> string?
+MasonLab.DataPort.ImportColumn.Example.init -> void
+MasonLab.DataPort.ImportColumn.Formula.get -> string?
+MasonLab.DataPort.ImportColumn.Formula.init -> void
+MasonLab.DataPort.ImportColumn.ImportColumn(string! Name) -> void
+MasonLab.DataPort.ImportColumn.IsComputed.get -> bool
+MasonLab.DataPort.ImportColumn.Name.get -> string!
+MasonLab.DataPort.ImportColumn.Name.init -> void
+MasonLab.DataPort.ImportColumn.Note.get -> string?
+MasonLab.DataPort.ImportColumn.Note.init -> void
+MasonLab.DataPort.ImportColumn.Required.get -> bool
+MasonLab.DataPort.ImportColumn.Required.init -> void
+MasonLab.DataPort.ImportColumn.Type.get -> MasonLab.DataPort.ColumnType
+MasonLab.DataPort.ImportColumn.Type.init -> void
+MasonLab.DataPort.ImportErrorCodes
+MasonLab.DataPort.ImportLimits
+MasonLab.DataPort.ImportLimits.<Clone>$() -> MasonLab.DataPort.ImportLimits!
+MasonLab.DataPort.ImportLimits.Equals(MasonLab.DataPort.ImportLimits? other) -> bool
+MasonLab.DataPort.ImportLimits.ImportLimits() -> void
+MasonLab.DataPort.ImportLimits.MaxBytes.get -> long
+MasonLab.DataPort.ImportLimits.MaxBytes.init -> void
+MasonLab.DataPort.ImportLimits.MaxExpandedBytes.get -> long
+MasonLab.DataPort.ImportLimits.MaxExpandedBytes.init -> void
+MasonLab.DataPort.ImportLimits.MaxExpansionRatio.get -> int
+MasonLab.DataPort.ImportLimits.MaxExpansionRatio.init -> void
+MasonLab.DataPort.ImportLimits.MaxRows.get -> int
+MasonLab.DataPort.ImportLimits.MaxRows.init -> void
+MasonLab.DataPort.ImportReadError
+MasonLab.DataPort.ImportReadError.Empty = 0 -> MasonLab.DataPort.ImportReadError
+MasonLab.DataPort.ImportReadError.ExpandsTooFar = 3 -> MasonLab.DataPort.ImportReadError
+MasonLab.DataPort.ImportReadError.TooLarge = 2 -> MasonLab.DataPort.ImportReadError
+MasonLab.DataPort.ImportReadError.TooManyRows = 1 -> MasonLab.DataPort.ImportReadError
+MasonLab.DataPort.ImportReadError.Unreadable = 4 -> MasonLab.DataPort.ImportReadError
+MasonLab.DataPort.ImportReadError.UnsupportedFormat = 5 -> MasonLab.DataPort.ImportReadError
+MasonLab.DataPort.ImportReadResult
+MasonLab.DataPort.ImportReadResult.<Clone>$() -> MasonLab.DataPort.ImportReadResult!
+MasonLab.DataPort.ImportReadResult.Equals(MasonLab.DataPort.ImportReadResult? other) -> bool
+MasonLab.DataPort.ImportReadResult.Error.get -> MasonLab.DataPort.ImportReadError?
+MasonLab.DataPort.ImportReadResult.Succeeded.get -> bool
+MasonLab.DataPort.ImportReadResult.Table.get -> MasonLab.DataPort.ImportTable?
+MasonLab.DataPort.ImportRow
+MasonLab.DataPort.ImportRow.<Clone>$() -> MasonLab.DataPort.ImportRow!
+MasonLab.DataPort.ImportRow.Cell(int column) -> string!
+MasonLab.DataPort.ImportRow.Cells.get -> System.Collections.Generic.IReadOnlyList<string!>!
+MasonLab.DataPort.ImportRow.Cells.init -> void
+MasonLab.DataPort.ImportRow.Deconstruct(out int Number, out System.Collections.Generic.IReadOnlyList<string!>! Cells) -> void
+MasonLab.DataPort.ImportRow.Equals(MasonLab.DataPort.ImportRow? other) -> bool
+MasonLab.DataPort.ImportRow.ImportRow(int Number, System.Collections.Generic.IReadOnlyList<string!>! Cells) -> void
+MasonLab.DataPort.ImportRow.Number.get -> int
+MasonLab.DataPort.ImportRow.Number.init -> void
+MasonLab.DataPort.ImportRowError
+MasonLab.DataPort.ImportRowError.<Clone>$() -> MasonLab.DataPort.ImportRowError!
+MasonLab.DataPort.ImportRowError.Code.get -> string!
+MasonLab.DataPort.ImportRowError.Code.init -> void
+MasonLab.DataPort.ImportRowError.Column.get -> string?
+MasonLab.DataPort.ImportRowError.Column.init -> void
+MasonLab.DataPort.ImportRowError.Deconstruct(out int Row, out string? Column, out string! Code, out string! Message) -> void
+MasonLab.DataPort.ImportRowError.Equals(MasonLab.DataPort.ImportRowError? other) -> bool
+MasonLab.DataPort.ImportRowError.ImportRowError(int Row, string? Column, string! Code, string! Message) -> void
+MasonLab.DataPort.ImportRowError.Message.get -> string!
+MasonLab.DataPort.ImportRowError.Message.init -> void
+MasonLab.DataPort.ImportRowError.Row.get -> int
+MasonLab.DataPort.ImportRowError.Row.init -> void
+MasonLab.DataPort.ImportTable
+MasonLab.DataPort.ImportTable.<Clone>$() -> MasonLab.DataPort.ImportTable!
+MasonLab.DataPort.ImportTable.Cell(MasonLab.DataPort.ImportRow! row, string! column) -> string!
+MasonLab.DataPort.ImportTable.Columns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+MasonLab.DataPort.ImportTable.Columns.init -> void
+MasonLab.DataPort.ImportTable.Deconstruct(out System.Collections.Generic.IReadOnlyList<string!>! Columns, out System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRow!>! Rows) -> void
+MasonLab.DataPort.ImportTable.Equals(MasonLab.DataPort.ImportTable? other) -> bool
+MasonLab.DataPort.ImportTable.ImportTable(System.Collections.Generic.IReadOnlyList<string!>! Columns, System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRow!>! Rows) -> void
+MasonLab.DataPort.ImportTable.IndexOf(string! name) -> int
+MasonLab.DataPort.ImportTable.Rows.get -> System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportRow!>!
+MasonLab.DataPort.ImportTable.Rows.init -> void
+MasonLab.DataPort.ImportTemplate
+MasonLab.DataPort.ImportTemplate.<Clone>$() -> MasonLab.DataPort.ImportTemplate!
+MasonLab.DataPort.ImportTemplate.Columns.get -> System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportColumn!>!
+MasonLab.DataPort.ImportTemplate.Columns.init -> void
+MasonLab.DataPort.ImportTemplate.Deconstruct(out string! Title, out System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportColumn!>! Columns) -> void
+MasonLab.DataPort.ImportTemplate.Equals(MasonLab.DataPort.ImportTemplate? other) -> bool
+MasonLab.DataPort.ImportTemplate.ImportTemplate(string! Title, System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportColumn!>! Columns) -> void
+MasonLab.DataPort.ImportTemplate.IncludeExample.get -> bool
+MasonLab.DataPort.ImportTemplate.IncludeExample.init -> void
+MasonLab.DataPort.ImportTemplate.Instructions.get -> string?
+MasonLab.DataPort.ImportTemplate.Instructions.init -> void
+MasonLab.DataPort.ImportTemplate.PreparedRows.get -> int
+MasonLab.DataPort.ImportTemplate.PreparedRows.init -> void
+MasonLab.DataPort.ImportTemplate.Title.get -> string!
+MasonLab.DataPort.ImportTemplate.Title.init -> void
+MasonLab.DataPort.TableExporter
+MasonLab.DataPort.TableExporter.Export(MasonLab.DataPort.ExportDocument! document, MasonLab.DataPort.DataFormat format, string! baseName) -> MasonLab.DataPort.ExportFile!
+MasonLab.DataPort.TableExporter.Formats.get -> System.Collections.Generic.IReadOnlyCollection<MasonLab.DataPort.DataFormat>!
+MasonLab.DataPort.TableExporter.TableExporter(System.Collections.Generic.IEnumerable<MasonLab.DataPort.ITableWriter!>! writers) -> void
+MasonLab.DataPort.TableImporter
+MasonLab.DataPort.TableImporter.Formats.get -> System.Collections.Generic.IReadOnlyCollection<MasonLab.DataPort.DataFormat>!
+MasonLab.DataPort.TableImporter.Read(System.ReadOnlyMemory<byte> content, string! fileName, MasonLab.DataPort.ImportLimits? limits = null) -> MasonLab.DataPort.ImportReadResult!
+MasonLab.DataPort.TableImporter.ReadAsync(System.IO.Stream! content, string! fileName, MasonLab.DataPort.ImportLimits? limits = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.DataPort.ImportReadResult!>!
+MasonLab.DataPort.TableImporter.TableImporter(System.Collections.Generic.IEnumerable<MasonLab.DataPort.ITableReader!>! readers) -> void
+MasonLab.DataPort.TemplateExporter
+MasonLab.DataPort.TemplateExporter.Export(MasonLab.DataPort.ImportTemplate! template, MasonLab.DataPort.DataFormat format, string! baseName) -> MasonLab.DataPort.ExportFile!
+MasonLab.DataPort.TemplateExporter.Formats.get -> System.Collections.Generic.IReadOnlyCollection<MasonLab.DataPort.DataFormat>!
+MasonLab.DataPort.TemplateExporter.TemplateExporter(System.Collections.Generic.IEnumerable<MasonLab.DataPort.ITemplateWriter!>! writers) -> void
+const MasonLab.DataPort.DataFormats.CsvContentType = "text/csv" -> string!
+const MasonLab.DataPort.DataFormats.XlsxContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" -> string!
+const MasonLab.DataPort.ImportCheck.DefaultMaxErrors = 200 -> int
+const MasonLab.DataPort.ImportErrorCodes.MissingColumn = "MissingColumn" -> string!
+const MasonLab.DataPort.ImportErrorCodes.NotABoolean = "NotABoolean" -> string!
+const MasonLab.DataPort.ImportErrorCodes.NotAChoice = "NotAChoice" -> string!
+const MasonLab.DataPort.ImportErrorCodes.NotADate = "NotADate" -> string!
+const MasonLab.DataPort.ImportErrorCodes.NotADateTime = "NotADateTime" -> string!
+const MasonLab.DataPort.ImportErrorCodes.NotANumber = "NotANumber" -> string!
+const MasonLab.DataPort.ImportErrorCodes.Required = "Required" -> string!
+override MasonLab.DataPort.ExportColumn.Equals(object? obj) -> bool
+override MasonLab.DataPort.ExportColumn.GetHashCode() -> int
+override MasonLab.DataPort.ExportColumn.ToString() -> string!
+override MasonLab.DataPort.ExportDocument.Equals(object? obj) -> bool
+override MasonLab.DataPort.ExportDocument.GetHashCode() -> int
+override MasonLab.DataPort.ExportDocument.ToString() -> string!
+override MasonLab.DataPort.ExportFile.Equals(object? obj) -> bool
+override MasonLab.DataPort.ExportFile.GetHashCode() -> int
+override MasonLab.DataPort.ExportFile.ToString() -> string!
+override MasonLab.DataPort.ImportCheckResult.Equals(object? obj) -> bool
+override MasonLab.DataPort.ImportCheckResult.GetHashCode() -> int
+override MasonLab.DataPort.ImportCheckResult.ToString() -> string!
+override MasonLab.DataPort.ImportColumn.Equals(object? obj) -> bool
+override MasonLab.DataPort.ImportColumn.GetHashCode() -> int
+override MasonLab.DataPort.ImportColumn.ToString() -> string!
+override MasonLab.DataPort.ImportLimits.Equals(object? obj) -> bool
+override MasonLab.DataPort.ImportLimits.GetHashCode() -> int
+override MasonLab.DataPort.ImportLimits.ToString() -> string!
+override MasonLab.DataPort.ImportReadResult.Equals(object? obj) -> bool
+override MasonLab.DataPort.ImportReadResult.GetHashCode() -> int
+override MasonLab.DataPort.ImportReadResult.ToString() -> string!
+override MasonLab.DataPort.ImportRow.Equals(object? obj) -> bool
+override MasonLab.DataPort.ImportRow.GetHashCode() -> int
+override MasonLab.DataPort.ImportRow.ToString() -> string!
+override MasonLab.DataPort.ImportRowError.Equals(object? obj) -> bool
+override MasonLab.DataPort.ImportRowError.GetHashCode() -> int
+override MasonLab.DataPort.ImportRowError.ToString() -> string!
+override MasonLab.DataPort.ImportTable.Equals(object? obj) -> bool
+override MasonLab.DataPort.ImportTable.GetHashCode() -> int
+override MasonLab.DataPort.ImportTable.ToString() -> string!
+override MasonLab.DataPort.ImportTemplate.Equals(object? obj) -> bool
+override MasonLab.DataPort.ImportTemplate.GetHashCode() -> int
+override MasonLab.DataPort.ImportTemplate.ToString() -> string!
+static MasonLab.DataPort.CellParser.Fits(string? text, MasonLab.DataPort.ColumnType type) -> bool
+static MasonLab.DataPort.CellParser.TryBoolean(string? text, out bool flag) -> bool
+static MasonLab.DataPort.CellParser.TryDate(string? text, out System.DateOnly day) -> bool
+static MasonLab.DataPort.CellParser.TryDateTime(string? text, out System.DateTime time) -> bool
+static MasonLab.DataPort.CellParser.TryNumber(string? text, out decimal number) -> bool
+static MasonLab.DataPort.DataFormats.ContentType(MasonLab.DataPort.DataFormat format) -> string!
+static MasonLab.DataPort.DataFormats.Extension(MasonLab.DataPort.DataFormat format) -> string!
+static MasonLab.DataPort.DataFormats.FromFileName(string! fileName) -> MasonLab.DataPort.DataFormat?
+static MasonLab.DataPort.ExportColumn.FromString(string! name) -> MasonLab.DataPort.ExportColumn!
+static MasonLab.DataPort.ExportColumn.implicit operator MasonLab.DataPort.ExportColumn!(string! name) -> MasonLab.DataPort.ExportColumn!
+static MasonLab.DataPort.ExportColumn.operator !=(MasonLab.DataPort.ExportColumn? left, MasonLab.DataPort.ExportColumn? right) -> bool
+static MasonLab.DataPort.ExportColumn.operator ==(MasonLab.DataPort.ExportColumn? left, MasonLab.DataPort.ExportColumn? right) -> bool
+static MasonLab.DataPort.ExportDocument.operator !=(MasonLab.DataPort.ExportDocument? left, MasonLab.DataPort.ExportDocument? right) -> bool
+static MasonLab.DataPort.ExportDocument.operator ==(MasonLab.DataPort.ExportDocument? left, MasonLab.DataPort.ExportDocument? right) -> bool
+static MasonLab.DataPort.ExportFile.operator !=(MasonLab.DataPort.ExportFile? left, MasonLab.DataPort.ExportFile? right) -> bool
+static MasonLab.DataPort.ExportFile.operator ==(MasonLab.DataPort.ExportFile? left, MasonLab.DataPort.ExportFile? right) -> bool
+static MasonLab.DataPort.FormulaGuard.IsFormulaLike(string? text) -> bool
+static MasonLab.DataPort.FormulaGuard.Starters.get -> System.Collections.Generic.IReadOnlyList<char>!
+static MasonLab.DataPort.ImportCheck.Run(MasonLab.DataPort.ImportTable! table, System.Collections.Generic.IReadOnlyList<MasonLab.DataPort.ImportColumn!>! columns, MasonLab.DataPort.IImportRowValidator? validator = null, int maxErrors = 200) -> MasonLab.DataPort.ImportCheckResult!
+static MasonLab.DataPort.ImportCheckResult.operator !=(MasonLab.DataPort.ImportCheckResult? left, MasonLab.DataPort.ImportCheckResult? right) -> bool
+static MasonLab.DataPort.ImportCheckResult.operator ==(MasonLab.DataPort.ImportCheckResult? left, MasonLab.DataPort.ImportCheckResult? right) -> bool
+static MasonLab.DataPort.ImportColumn.operator !=(MasonLab.DataPort.ImportColumn? left, MasonLab.DataPort.ImportColumn? right) -> bool
+static MasonLab.DataPort.ImportColumn.operator ==(MasonLab.DataPort.ImportColumn? left, MasonLab.DataPort.ImportColumn? right) -> bool
+static MasonLab.DataPort.ImportLimits.Default.get -> MasonLab.DataPort.ImportLimits!
+static MasonLab.DataPort.ImportLimits.operator !=(MasonLab.DataPort.ImportLimits? left, MasonLab.DataPort.ImportLimits? right) -> bool
+static MasonLab.DataPort.ImportLimits.operator ==(MasonLab.DataPort.ImportLimits? left, MasonLab.DataPort.ImportLimits? right) -> bool
+static MasonLab.DataPort.ImportReadResult.Failed(MasonLab.DataPort.ImportReadError error) -> MasonLab.DataPort.ImportReadResult!
+static MasonLab.DataPort.ImportReadResult.FromRows(System.Collections.Generic.IEnumerable<MasonLab.DataPort.ImportRow!>! rows, int maxRows) -> MasonLab.DataPort.ImportReadResult!
+static MasonLab.DataPort.ImportReadResult.Of(MasonLab.DataPort.ImportTable! table) -> MasonLab.DataPort.ImportReadResult!
+static MasonLab.DataPort.ImportReadResult.operator !=(MasonLab.DataPort.ImportReadResult? left, MasonLab.DataPort.ImportReadResult? right) -> bool
+static MasonLab.DataPort.ImportReadResult.operator ==(MasonLab.DataPort.ImportReadResult? left, MasonLab.DataPort.ImportReadResult? right) -> bool
+static MasonLab.DataPort.ImportRow.operator !=(MasonLab.DataPort.ImportRow? left, MasonLab.DataPort.ImportRow? right) -> bool
+static MasonLab.DataPort.ImportRow.operator ==(MasonLab.DataPort.ImportRow? left, MasonLab.DataPort.ImportRow? right) -> bool
+static MasonLab.DataPort.ImportRowError.operator !=(MasonLab.DataPort.ImportRowError? left, MasonLab.DataPort.ImportRowError? right) -> bool
+static MasonLab.DataPort.ImportRowError.operator ==(MasonLab.DataPort.ImportRowError? left, MasonLab.DataPort.ImportRowError? right) -> bool
+static MasonLab.DataPort.ImportTable.operator !=(MasonLab.DataPort.ImportTable? left, MasonLab.DataPort.ImportTable? right) -> bool
+static MasonLab.DataPort.ImportTable.operator ==(MasonLab.DataPort.ImportTable? left, MasonLab.DataPort.ImportTable? right) -> bool
+static MasonLab.DataPort.ImportTemplate.operator !=(MasonLab.DataPort.ImportTemplate? left, MasonLab.DataPort.ImportTemplate? right) -> bool
+static MasonLab.DataPort.ImportTemplate.operator ==(MasonLab.DataPort.ImportTemplate? left, MasonLab.DataPort.ImportTemplate? right) -> bool

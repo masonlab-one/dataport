@@ -1,0 +1,97 @@
+#nullable enable
+MasonLab.DataPort.Pdf.PdfReportHeading
+MasonLab.DataPort.Pdf.PdfReportHeading.<Clone>$() -> MasonLab.DataPort.Pdf.PdfReportHeading!
+MasonLab.DataPort.Pdf.PdfReportHeading.Deconstruct(out string? Publisher, out string? Note) -> void
+MasonLab.DataPort.Pdf.PdfReportHeading.Equals(MasonLab.DataPort.Pdf.PdfReportHeading? other) -> bool
+MasonLab.DataPort.Pdf.PdfReportHeading.Note.get -> string?
+MasonLab.DataPort.Pdf.PdfReportHeading.Note.init -> void
+MasonLab.DataPort.Pdf.PdfReportHeading.PdfReportHeading(string? Publisher, string? Note) -> void
+MasonLab.DataPort.Pdf.PdfReportHeading.Publisher.get -> string?
+MasonLab.DataPort.Pdf.PdfReportHeading.Publisher.init -> void
+MasonLab.DataPort.Pdf.PdfReportOptions
+MasonLab.DataPort.Pdf.PdfReportOptions.<Clone>$() -> MasonLab.DataPort.Pdf.PdfReportOptions!
+MasonLab.DataPort.Pdf.PdfReportOptions.Clock.get -> System.TimeProvider?
+MasonLab.DataPort.Pdf.PdfReportOptions.Clock.init -> void
+MasonLab.DataPort.Pdf.PdfReportOptions.Culture.get -> System.Globalization.CultureInfo?
+MasonLab.DataPort.Pdf.PdfReportOptions.Culture.init -> void
+MasonLab.DataPort.Pdf.PdfReportOptions.Equals(MasonLab.DataPort.Pdf.PdfReportOptions? other) -> bool
+MasonLab.DataPort.Pdf.PdfReportOptions.Fonts.get -> OnePdf.Layout.TextFontRegistry?
+MasonLab.DataPort.Pdf.PdfReportOptions.Fonts.init -> void
+MasonLab.DataPort.Pdf.PdfReportOptions.MaxRows.get -> int?
+MasonLab.DataPort.Pdf.PdfReportOptions.MaxRows.init -> void
+MasonLab.DataPort.Pdf.PdfReportOptions.PdfReportOptions() -> void
+MasonLab.DataPort.Pdf.PdfReportOptions.Publisher.get -> string?
+MasonLab.DataPort.Pdf.PdfReportOptions.Publisher.init -> void
+MasonLab.DataPort.Pdf.PdfReportOptions.Text.get -> MasonLab.DataPort.Pdf.PdfReportText!
+MasonLab.DataPort.Pdf.PdfReportOptions.Text.init -> void
+MasonLab.DataPort.Pdf.PdfReportText
+MasonLab.DataPort.Pdf.PdfReportText.<Clone>$() -> MasonLab.DataPort.Pdf.PdfReportText!
+MasonLab.DataPort.Pdf.PdfReportText.Equals(MasonLab.DataPort.Pdf.PdfReportText? other) -> bool
+MasonLab.DataPort.Pdf.PdfReportText.Generated.get -> string!
+MasonLab.DataPort.Pdf.PdfReportText.Generated.init -> void
+MasonLab.DataPort.Pdf.PdfReportText.NoRows.get -> string!
+MasonLab.DataPort.Pdf.PdfReportText.NoRows.init -> void
+MasonLab.DataPort.Pdf.PdfReportText.PageNumber.get -> string!
+MasonLab.DataPort.Pdf.PdfReportText.PageNumber.init -> void
+MasonLab.DataPort.Pdf.PdfReportText.PdfReportText() -> void
+MasonLab.DataPort.Pdf.PdfReportText.Truncated.get -> string!
+MasonLab.DataPort.Pdf.PdfReportText.Truncated.init -> void
+MasonLab.DataPort.Pdf.PdfTableWriter
+MasonLab.DataPort.Pdf.PdfTableWriter.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.Pdf.PdfTableWriter.PdfTableWriter(MasonLab.DataPort.Pdf.PdfReportOptions? options = null, Microsoft.Extensions.Logging.ILogger<MasonLab.DataPort.Pdf.PdfTableWriter!>? logger = null) -> void
+MasonLab.DataPort.Pdf.PdfTableWriter.Render(MasonLab.DataPort.ExportDocument! document, MasonLab.DataPort.Pdf.PdfReportHeading! heading) -> byte[]!
+MasonLab.DataPort.Pdf.PdfTableWriter.Write(MasonLab.DataPort.ExportDocument! document, MasonLab.DataPort.Pdf.PdfReportHeading! heading, System.IO.Stream! destination) -> void
+MasonLab.DataPort.Pdf.PdfTableWriter.Write(MasonLab.DataPort.ExportDocument! document, System.IO.Stream! destination) -> void
+override MasonLab.DataPort.Pdf.PdfReportHeading.Equals(object? obj) -> bool
+override MasonLab.DataPort.Pdf.PdfReportHeading.GetHashCode() -> int
+override MasonLab.DataPort.Pdf.PdfReportHeading.ToString() -> string!
+override MasonLab.DataPort.Pdf.PdfReportOptions.Equals(object? obj) -> bool
+override MasonLab.DataPort.Pdf.PdfReportOptions.GetHashCode() -> int
+override MasonLab.DataPort.Pdf.PdfReportOptions.ToString() -> string!
+override MasonLab.DataPort.Pdf.PdfReportText.Equals(object? obj) -> bool
+override MasonLab.DataPort.Pdf.PdfReportText.GetHashCode() -> int
+override MasonLab.DataPort.Pdf.PdfReportText.ToString() -> string!
+static MasonLab.DataPort.Pdf.PdfReportHeading.operator !=(MasonLab.DataPort.Pdf.PdfReportHeading? left, MasonLab.DataPort.Pdf.PdfReportHeading? right) -> bool
+static MasonLab.DataPort.Pdf.PdfReportHeading.operator ==(MasonLab.DataPort.Pdf.PdfReportHeading? left, MasonLab.DataPort.Pdf.PdfReportHeading? right) -> bool
+static MasonLab.DataPort.Pdf.PdfReportOptions.Default.get -> MasonLab.DataPort.Pdf.PdfReportOptions!
+static MasonLab.DataPort.Pdf.PdfReportOptions.operator !=(MasonLab.DataPort.Pdf.PdfReportOptions? left, MasonLab.DataPort.Pdf.PdfReportOptions? right) -> bool
+static MasonLab.DataPort.Pdf.PdfReportOptions.operator ==(MasonLab.DataPort.Pdf.PdfReportOptions? left, MasonLab.DataPort.Pdf.PdfReportOptions? right) -> bool
+static MasonLab.DataPort.Pdf.PdfReportText.English.get -> MasonLab.DataPort.Pdf.PdfReportText!
+static MasonLab.DataPort.Pdf.PdfReportText.operator !=(MasonLab.DataPort.Pdf.PdfReportText? left, MasonLab.DataPort.Pdf.PdfReportText? right) -> bool
+static MasonLab.DataPort.Pdf.PdfReportText.operator ==(MasonLab.DataPort.Pdf.PdfReportText? left, MasonLab.DataPort.Pdf.PdfReportText? right) -> bool
+MasonLab.DataPort.Pdf.PdfReportColors
+MasonLab.DataPort.Pdf.PdfReportColors.<Clone>$() -> MasonLab.DataPort.Pdf.PdfReportColors!
+MasonLab.DataPort.Pdf.PdfReportColors.Equals(MasonLab.DataPort.Pdf.PdfReportColors? other) -> bool
+MasonLab.DataPort.Pdf.PdfReportColors.HeaderBackground.get -> OnePdf.Layout.LayoutColor?
+MasonLab.DataPort.Pdf.PdfReportColors.HeaderBackground.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.HeaderText.get -> OnePdf.Layout.LayoutColor?
+MasonLab.DataPort.Pdf.PdfReportColors.HeaderText.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.Muted.get -> OnePdf.Layout.LayoutColor
+MasonLab.DataPort.Pdf.PdfReportColors.Muted.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.Note.get -> OnePdf.Layout.LayoutColor
+MasonLab.DataPort.Pdf.PdfReportColors.Note.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.PdfReportColors() -> void
+MasonLab.DataPort.Pdf.PdfReportColors.RowRule.get -> OnePdf.Layout.LayoutColor?
+MasonLab.DataPort.Pdf.PdfReportColors.RowRule.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.Rule.get -> OnePdf.Layout.LayoutColor
+MasonLab.DataPort.Pdf.PdfReportColors.Rule.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.StripeBackground.get -> OnePdf.Layout.LayoutColor?
+MasonLab.DataPort.Pdf.PdfReportColors.StripeBackground.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.Text.get -> OnePdf.Layout.LayoutColor
+MasonLab.DataPort.Pdf.PdfReportColors.Text.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.Title.get -> OnePdf.Layout.LayoutColor
+MasonLab.DataPort.Pdf.PdfReportColors.Title.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.TotalsBackground.get -> OnePdf.Layout.LayoutColor?
+MasonLab.DataPort.Pdf.PdfReportColors.TotalsBackground.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.TotalsRule.get -> OnePdf.Layout.LayoutColor?
+MasonLab.DataPort.Pdf.PdfReportColors.TotalsRule.init -> void
+MasonLab.DataPort.Pdf.PdfReportColors.TotalsText.get -> OnePdf.Layout.LayoutColor?
+MasonLab.DataPort.Pdf.PdfReportColors.TotalsText.init -> void
+MasonLab.DataPort.Pdf.PdfReportOptions.Colors.get -> MasonLab.DataPort.Pdf.PdfReportColors!
+MasonLab.DataPort.Pdf.PdfReportOptions.Colors.init -> void
+override MasonLab.DataPort.Pdf.PdfReportColors.Equals(object? obj) -> bool
+override MasonLab.DataPort.Pdf.PdfReportColors.GetHashCode() -> int
+override MasonLab.DataPort.Pdf.PdfReportColors.ToString() -> string!
+static MasonLab.DataPort.Pdf.PdfReportColors.Default.get -> MasonLab.DataPort.Pdf.PdfReportColors!
+static MasonLab.DataPort.Pdf.PdfReportColors.operator !=(MasonLab.DataPort.Pdf.PdfReportColors? left, MasonLab.DataPort.Pdf.PdfReportColors? right) -> bool
+static MasonLab.DataPort.Pdf.PdfReportColors.operator ==(MasonLab.DataPort.Pdf.PdfReportColors? left, MasonLab.DataPort.Pdf.PdfReportColors? right) -> bool

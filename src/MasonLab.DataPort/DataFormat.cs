@@ -8,4 +8,7 @@ public enum DataFormat
 
     /// <summary>An Excel workbook, <c>.xlsx</c>.</summary>
     Xlsx = 1,
+
+    /// <summary>A printable report, <c>.pdf</c>. Written only: no reader reads one.</summary>
+    Pdf = 2,
 }

@@ -1,1 +1,5 @@
 #nullable enable
+MasonLab.DataPort.Excel.Templates.XlsxTemplateWriter
+MasonLab.DataPort.Excel.Templates.XlsxTemplateWriter.Format.get -> MasonLab.DataPort.DataFormat
+MasonLab.DataPort.Excel.Templates.XlsxTemplateWriter.Write(MasonLab.DataPort.ImportTemplate! importTemplate, System.IO.Stream! destination) -> void
+MasonLab.DataPort.Excel.Templates.XlsxTemplateWriter.XlsxTemplateWriter() -> void

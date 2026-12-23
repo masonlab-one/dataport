@@ -1,7 +1,7 @@
 # Releasing
 
-The four packages (`MasonLab.DataPort`, `.Csv`, `.Excel`, `.Excel.Templates`) share one version and ship together from
-one tag. No API key is stored anywhere; publishing uses nuget.org trusted publishing.
+The five packages (`MasonLab.DataPort`, `.Csv`, `.Excel`, `.Excel.Templates`, `.Pdf`) share one version and ship
+together from one tag. No API key is stored anywhere; publishing uses nuget.org trusted publishing.
 
 ## Flow
 
@@ -26,7 +26,7 @@ sequenceDiagram
     M->>RW: Approve
     RW->>RW: dotnet test, then dotnet pack -p:Version=X.Y.Z
     RW->>NG: NuGet/login trades the GitHub OIDC token for a 1-hour key
-    RW->>NG: dotnet nuget push, all four packages (skip duplicates)
+    RW->>NG: dotnet nuget push, all five packages (skip duplicates)
 ```
 
 ## Before tagging

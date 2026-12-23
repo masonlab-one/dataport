@@ -23,9 +23,10 @@ using MasonLab.DataPort;
 using MasonLab.DataPort.Csv;
 using MasonLab.DataPort.Excel;
 using MasonLab.DataPort.Excel.Templates;
+using MasonLab.DataPort.Pdf;
 
 services.AddSingleton(new TableImporter([new CsvTableReader(), new XlsxTableReader()]));
-services.AddSingleton(new TableExporter([new CsvTableWriter(), new XlsxTableWriter()]));
+services.AddSingleton(new TableExporter([new CsvTableWriter(), new XlsxTableWriter(), new PdfTableWriter()]));
 services.AddSingleton(new TemplateExporter([new CsvTemplateWriter(), new XlsxTemplateWriter()]));
 ```
 
@@ -82,7 +83,7 @@ var file = exporter.Export(document, DataFormat.Xlsx, "users");
 return Results.File(file.Content, file.ContentType, file.FileName);
 ```
 
-Details: [Export a table](flows/export-a-table.md).
+`DataFormat.Pdf` prints the same document as a report. Details: [Export a table](flows/export-a-table.md).
 
 ## 7. Offer a template
 

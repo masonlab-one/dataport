@@ -6,6 +6,7 @@ public sealed class CoreTests
     [InlineData("users.csv", DataFormat.Csv)]
     [InlineData("Users.XLSX", DataFormat.Xlsx)]
     [InlineData("archive.tar.csv", DataFormat.Csv)]
+    [InlineData("report.Pdf", DataFormat.Pdf)]
     public void A_file_name_names_its_format(string fileName, DataFormat expected) =>
         Assert.Equal(expected, DataFormats.FromFileName(fileName));
 
